@@ -1,0 +1,174 @@
+/* Navbar.css */
+
+/* --- Layout & Base --- */
+.navbar {
+  background-color: var(--color-bg-card);
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 75px;
+  display: flex;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 20px;
+}
+
+.navbar-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  letter-spacing: -1px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Button Styles --- */
+
+.nav-btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* 1. Primary Action (New Trip) */
+.nav-btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  box-shadow: 0 4px 15px rgba(255, 103, 56, 0.3);
+}
+
+.nav-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 103, 56, 0.5);
+}
+
+/* 2. Ghost Button (Dashboard) */
+.nav-btn-ghost {
+  background: transparent;
+  color: var(--color-text-light);
+  border: 1px solid transparent; /* invisible border to maintain size */
+}
+
+.nav-btn-ghost:hover, .nav-btn-ghost.active {
+  color: var(--color-primary);
+  background-color: rgba(255, 103, 56, 0.1);
+}
+
+/* 3. Outline Button (History) */
+.nav-btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+}
+
+.nav-btn-outline:hover {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+/* 4. Danger Button (Logout) */
+.nav-btn-danger {
+  background: transparent;
+  color: #ff4757;
+  border: 1px solid transparent;
+}
+
+.nav-btn-danger:hover {
+  border-color: #ff4757;
+  background-color: #fff0f1;
+}
+
+/* --- Mobile Hamburger Icon --- */
+.menu-icon {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: var(--color-text-dark);
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 850px) {
+  .menu-icon {
+    display: flex;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background-color: var(--color-bg-card);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    border-top: 1px solid var(--color-border);
+    
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+  }
+
+  .navbar-links.active {
+    max-height: 500px;
+    opacity: 1;
+  }
+
+  .navbar-links li {
+    width: 100%;
+    text-align: center;
+    margin: 10px 0;
+  }
+
+  /* Style adjustments for mobile buttons */
+  .nav-btn {
+    width: 80%;
+    display: block;
+    margin: 0 auto;
+  }
+  
+  /* Add borders to ghost buttons on mobile for better visibility */
+  .nav-btn-ghost {
+      border: 1px solid var(--color-border);
+  }
+
+  /* Hamburger Animation */
+  .bar.open:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+  .bar.open:nth-child(2) { opacity: 0; }
+  .bar.open:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+}

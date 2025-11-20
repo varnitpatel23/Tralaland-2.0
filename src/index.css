@@ -1,0 +1,76 @@
+/* Import a playful and modern font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap');
+
+/* --- Define CSS Variables (Our Theme) --- */
+
+/* 1. Light Mode (Default) */
+:root {
+  --color-primary: #FF6738;
+  --color-primary-dark: #E65122;
+  --color-secondary: #00A99D;
+  
+  /* Text */
+  --color-text-dark: #2C3E50;
+  --color-text-light: #555;
+  --color-text-logo: var(--color-primary);
+
+  /* Backgrounds */
+  --color-bg: #F8F9FA; /* Main background */
+  --color-bg-card: #FFFFFF; /* Card/Navbar background */
+
+  /* Misc */
+  --color-white: #FFFFFF;
+  --color-border: #ddd;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --border-radius: 12px;
+}
+
+/* 2. Dark Mode (Activated by <body> tag) */
+[data-theme="dark"] {
+  --color-primary: #FF6738; /* Keep primary vibrant */
+  --color-primary-dark: #E65122;
+  --color-secondary: #00A99D;
+
+  /* Text */
+  --color-text-dark: #E5E7EB; /* Light text */
+  --color-text-light: #9CA3AF; /* Lighter text */
+  --color-text-logo: var(--color-primary);
+
+  /* Backgrounds */
+  --color-bg: #111827; /* Dark main background */
+  --color-bg-card: #1F2937; /* Dark Card/Navbar */
+
+  /* Misc */
+  --color-white: #FFFFFF;
+  --color-border: #374151; /* Dark border */
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.3);
+  --border-radius: 12px;
+}
+
+/* --- Global Reset & Base Styles --- */
+body {
+  margin: 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Use our variables! */
+  background-color: var(--color-bg);
+  color: var(--color-text-light);
+
+  /* Add smooth transition for color switching */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-text-dark);
+  transition: color 0.3s ease;
+}
